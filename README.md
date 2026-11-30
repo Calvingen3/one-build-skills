@@ -64,7 +64,7 @@ cd one-build-skills
 
 ### 配套推荐 Skill（产品 Agent）
 
-- **`baoyu-design`**：画原型图（来源：[JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)）
+- **`open-artifact`（`design` 类型，原 `baoyu-design`）**：画原型图（来源：[JimLiu/open-artifact](https://github.com/JimLiu/open-artifact)）
 - **`to-spec`**：沉淀标准 SPEC（来源：[mattpocock/skills](https://github.com/mattpocock/skills)）
 
 ## 使用方式

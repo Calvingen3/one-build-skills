@@ -31,7 +31,7 @@ description: Assemble and run the ONE BUILD 4-role multi-model product & enginee
 2. **视觉风格文档**：有界面项目需已具备 `DESIGN.md`（可由 `/ob-ui` 生成）。
 3. **项目目录**：上述文档均位于当前项目文件夹；尚未初始化 Git 没关系，Git 管理 Session 会负责初始化。
 4. **产品 Agent 推荐配套 Skill**：
-   - `baoyu-design`：画原型图（来源：`github.com/JimLiu/open-artifact`）
+   - `open-artifact`（`design` 类型，原 `baoyu-design`）：画原型图（来源：`github.com/JimLiu/open-artifact`）
    - `to-spec`：沉淀标准 SPEC（来源：`github.com/mattpocock/skills`）
 
 ## 两种运行模式
@@ -75,7 +75,7 @@ description: Assemble and run the ONE BUILD 4-role multi-model product & enginee
 ## 一次完整的跨 Session 流转闭环
 
 1. **你 + 产品（Claude Session）**：确定里程碑与版本号（如 `0.1.0`），梳理功能点。
-2. **产品（Claude）+ 文案顾问（Antigravity/Gemini，可选）**：用 `baoyu-design` 画原型并精简文案，你检查并改到满意。
+2. **产品（Claude）+ 文案顾问（Antigravity/Gemini，可选）**：用 `open-artifact`（`design` 类型）画原型并精简文案，你检查并改到满意。
 3. **产品（Claude）**：用 `to-spec` 写 SPEC 存入 `docs/spec/`，你说「说明书没问题，可以推进开发了」。
 4. **产品 → 研发**（`orca orchestration send --to <研发handle> --type dispatch`）：交出 SPEC。
 5. **研发 → Git 管理**：申请从版本分支（`release/0.1.0`）拉出功能分支（如 `feature/0.1.0-login`）与独立工作树；Git 管理建好后发回工作树路径。

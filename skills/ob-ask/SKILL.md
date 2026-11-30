@@ -58,4 +58,4 @@ description: Diagnose a project's current state (greenfield or mid-flight/inheri
 1. **已就绪**：检测到的关键文档、仓库位置与当前进度。
 2. **缺口**：下一步推进前缺少的关键事实或文件。
 3. **推荐下一步**：明确给出 1 个最优先的 `/ob-*` Skill 及理由（如有可选分支，最多列 1 个备选）。
-4. **补充提醒**：若涉及进入 `/ob-team`，提醒确认是否已安装 `baoyu-design` 与 `to-spec`（如需原型与 SPEC 流程）。
+4. **补充提醒**：若涉及进入 `/ob-team`，提醒确认产品 Agent 所用客户端是否已安装 `open-artifact`（`design` 类型，原 `baoyu-design`）与 `to-spec`（如需原型与 SPEC 流程）。

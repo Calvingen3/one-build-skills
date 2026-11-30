@@ -22,7 +22,7 @@ ROLE_META = {
     "product": {
         "label": "产品",
         "default_agent": "claude",
-        "owns": "里程碑/版本号确认、原型（baoyu-design）、SPEC（to-spec）、主对接与进度核对",
+        "owns": "里程碑/版本号确认、原型（open-artifact design）、SPEC（to-spec）、主对接与进度核对",
         "not_owns": "写代码、测试、操作 Git 分支",
     },
     "dev": {
