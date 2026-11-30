@@ -94,6 +94,8 @@ cd one-build-skills
     │   └── references/ui-resources.md
     └── ob-team/
         ├── SKILL.md
+        ├── scripts/
+        │   └── launch_team.py
         └── references/
             ├── multi-model-rules.md
             ├── orca-dispatch.md
