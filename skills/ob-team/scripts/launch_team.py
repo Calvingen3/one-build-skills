@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
-"""Launch 4 independent visible Orca sessions for the ONE BUILD (ob-team) workflow.
+"""Launch persistent visible Orca sessions for the ONE BUILD (ob-team) workflow.
 
+Default (Orca Visual Supervision Mode):
+  Launches 3 persistent management sessions on the main workspace:
+    - product (claude)
+    - qa (codex)
+    - git (codex)
+  Feature Dev sessions are launched dynamically by Git Manager inside each
+  Orca-managed feature worktree via `orca worktree create --agent claude`,
+  so the Orca sidebar becomes a live Kanban of active feature branches and
+  Dev is physically isolated from `main`.
+
+Legacy 4-static-session mode is still available via `--with-static-dev`.
 Always uses `orca agent launch` (visible independent chat/terminal tabs),
 never background subagents or `orchestration worker-start`.
 """
@@ -13,10 +24,10 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
-ROLE_ORDER = ("product", "dev", "qa", "git")
+DEFAULT_ROLES = ("product", "qa", "git")
+ALL_ROLES = ("product", "dev", "qa", "git")
 
 ROLE_META = {
     "product": {
@@ -28,8 +39,8 @@ ROLE_META = {
     "dev": {
         "label": "研发",
         "default_agent": "claude",
-        "owns": "在独立工作树按 SPEC 与 DESIGN.md 开发、改全自检、固化硬检查",
-        "not_owns": "改需求、测试验收、合并分支",
+        "owns": "在专属功能分支工作树内按 SPEC 与 DESIGN.md 开发、改全自检、固化硬检查",
+        "not_owns": "改需求、私自建分支/工作树、测试验收、合并分支",
     },
     "qa": {
         "label": "测试",
@@ -40,7 +51,7 @@ ROLE_META = {
     "git": {
         "label": "Git 管理",
         "default_agent": "codex",
-        "owns": "仓库初始化、release/feature 分支与 worktree、合并、打标与版本记录",
+        "owns": "唯一建枝权、WIP<=3管控、orca worktree create拉起功能研发、合并即删尸、打标与版本记录",
         "not_owns": "写业务代码、测试、改需求、未经授权合入 main 或推送远端",
     },
 }
@@ -155,7 +166,7 @@ def launch_session(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Launch 4 visible Orca sessions for ONE BUILD (ob-team)."
+        description="Launch persistent visible Orca sessions for ONE BUILD (ob-team)."
     )
     parser.add_argument(
         "--worktree",
@@ -166,6 +177,11 @@ def main() -> int:
     parser.add_argument("--dev-agent", default=ROLE_META["dev"]["default_agent"])
     parser.add_argument("--qa-agent", default=ROLE_META["qa"]["default_agent"])
     parser.add_argument("--git-agent", default=ROLE_META["git"]["default_agent"])
+    parser.add_argument(
+        "--with-static-dev",
+        action="store_true",
+        help="Also launch a static Dev session on the main workspace (legacy 4-window mode).",
+    )
     parser.add_argument(
         "--skip-product",
         action="store_true",
@@ -199,9 +215,10 @@ def main() -> int:
         selected_roles = [r.strip() for r in args.roles.split(",") if r.strip()]
         invalid = [r for r in selected_roles if r not in ROLE_META]
         if invalid:
-            raise SystemExit(f"Error: unknown roles {invalid}. Valid: {', '.join(ROLE_ORDER)}")
+            raise SystemExit(f"Error: unknown roles {invalid}. Valid: {', '.join(ALL_ROLES)}")
     else:
-        selected_roles = [r for r in ROLE_ORDER if not (args.skip_product and r == "product")]
+        base = ALL_ROLES if args.with_static_dev else DEFAULT_ROLES
+        selected_roles = [r for r in base if not (args.skip_product and r == "product")]
 
     agent_by_role = {
         "product": args.product_agent,
@@ -235,7 +252,9 @@ def main() -> int:
         res["roleLabel"] = ROLE_META[role]["label"]
         results.append(res)
 
+    mode = "static-4-sessions" if "dev" in selected_roles else "orca-visual-3-plus-dynamic-dev"
     summary = {
+        "mode": mode,
         "orcaBin": orca_bin,
         "installedAgents": installed,
         "worktree": args.worktree,
@@ -254,6 +273,14 @@ def main() -> int:
             print(
                 f"| {meta['label']} | {r['agent']} | `{handle}` | {meta['owns']} | {meta['not_owns']} |"
             )
+        if "dev" not in selected_roles:
+            meta = ROLE_META["dev"]
+            print(
+                f"| {meta['label']}（动态） | {args.dev_agent} | 由 Git 管理通过 `orca worktree create` 按功能拉起（见下方在飞功能分支表） | {meta['owns']} | {meta['not_owns']} |"
+            )
+            print("\n### 在飞功能分支（WIP 上限 3，由 Git 管理维护，合完即清）")
+            print("| 版本/功能 | 分支名 | Worktree ID / 路径 | 研发 Handle | SPEC | 状态 |")
+            print("| :--- | :--- | :--- | :--- | :--- | :--- |")
 
     failed = [r for r in results if not r.get("ok")]
     return 1 if failed else 0
