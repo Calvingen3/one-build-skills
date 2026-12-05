@@ -12,7 +12,7 @@ description: Diagnose a project's current state (greenfield or mid-flight/inheri
 只读检查项目根目录（不修改任何文件），核对以下证据：
 
 1. **基础入口与规则**：`README.md`、`AGENTS.md`、`docs/工程规则.md`
-2. **源码仓库位置**：是否存在 `src/.git`（标准独立源码仓）或根目录 `.git`（已有项目常见布局）
+2. **Git 仓库位置**：是否存在根目录 `.git`（默认根仓统一模式）或 `src/.git`（可选商业分仓模式）
 3. **产品事实文档（`docs/facts/`）**：
    - 用户故事与优先级：`user-stories.md`（或同类文件）
    - 产品功能清单：`product-functions.md`
@@ -31,7 +31,7 @@ description: Diagnose a project's current state (greenfield or mid-flight/inheri
 | 阶段 | 缺失信号 | 推荐 Skill | 一句话说明 |
 | :--- | :--- | :--- | :--- |
 | **全程启动** | 全新空目录，想从头一步步走到交付 | **`/ob-start`** | 总控入口，按阶段依次推进并守住每个人工确认门禁 |
-| **01 项目建设** | 缺少 `AGENTS.md`、`docs/工程规则.md`、`docs/facts/`、`docs/spec/` 或未初始化 Git | **`/ob-init`** | 建立目录规范、工程规则与独立 `src/` Git 仓库 |
+| **01 项目建设** | 缺少 `AGENTS.md`、`docs/工程规则.md`、`docs/facts/`、`docs/spec/` 或未初始化 Git | **`/ob-init`** | 建立目录规范、工程规则与根仓 Git（或可选 `src/` 分仓） |
 | **02 用户故事** | 无已确认用户故事或无 P0–P2 优先级 | **`/ob-stories`** | 按角色梳理 `US-xxx` 故事并讨论 P0–P2 优先级 |
 | **03 功能与页面** | 有故事，但缺功能清单、页面结构或关键使用路径 | **`/ob-product`** | 梳理功能清单、页面层级与 P0 闭环路径 |
 | **04 技术方案** | 有功能与页面，但缺技术选型、架构或数据库设计 | **`/ob-tech`** | 定技术选型与架构（大方案支持 Claude + Gemini 双轨盲评） |

@@ -7,7 +7,7 @@ description: Derive product functions, page structure, navigation hierarchy, and
 
 基于已确认的用户故事与 P0–P2 优先级，与用户一起梳理产品功能清单、页面结构和关键使用路径，经用户确认后写入产品事实文档。
 
-> 以下路径均相对于项目根目录，`docs/` 与源码仓库 `src/` 同级。
+> 以下路径均相对于项目根目录，`docs/` 与源码目录 `src/` 同级。
 
 ## 第一步：读取已确认的需求
 

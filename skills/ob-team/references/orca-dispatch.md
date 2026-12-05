@@ -41,10 +41,12 @@ orca worktree create \
   - `result.worktree.path`（工作树绝对路径，供测试验收使用）；
   - `result.launch.outcome.handle`（该功能研发 Session 的通信地址，登记进 `AGENTS.md`「在飞功能分支」表）。
 
-#### 特别注意：ONE BUILD 嵌套 `src/.git` 目录布局
-如果用户在 Orca 中打开的是**项目根目录文件夹**，而 Git 仓库位于子目录 `src/.git`：
-- 先用 `orca repo list --json` 确认 `src/` 对应的 `<repoId>`（如尚未纳入 Orca，提示用户将 `src/` 仓库添加/关联到 Orca，或告知其当前文件夹与子仓库的关系）；
-- 建功能 Worktree 时显式传 `--repo "id:<repoId>"` 和 `--parent-worktree "folder:<folderId>"`，即可让 `src/` 的功能分支卡片稳稳挂载在当前项目文件夹左侧栏下方！
+#### 特别注意：默认根仓 vs 可选商业分仓（嵌套 `src/.git`）的 Orca 侧栏边界
+- **默认根仓统一 `.git`（推荐）**：项目根目录直接就是 Orca 的单一 Git 仓库，直接用 `--parent-worktree active` 创建功能分支即可，侧栏天然只有一个项目 + `main` + 在飞功能卡片，无任何多余条目。
+- **可选商业分仓模式（根目录为 `folder`，子目录为 `src/.git`）**：
+  - 必须先用 `orca repo add --path "<项目>/src" --kind git` 注册 `src/` 仓库，并用 `orca repo list --json` 拿到 `<repoId>`；
+  - 建功能 Worktree 时显式传 `--repo "id:<repoId>"` 和 `--parent-worktree "id:<项目根目录worktreeId>"`（或 `folder:<folderId>`），让功能分支卡片挂载到主项目文件夹下方；
+  - **已实测约束（切勿踩坑）**：登记 `src/` 后 Orca 左侧栏会同时多出一个顶层 `src` 项目（仅含 `main`）；**不要执行 `orca repo hide --repo id:<repoId>`** 试图藏掉它——Orca 隐藏底层 repo 会**连带把挂在父文件夹下的所有子功能分支卡片一并隐藏**。若希望侧栏绝对干净无多余 `src` 顶层项，新项目请直接采用默认根仓统一 `.git` 模式。
 
 ### 3. 合完即删尸（Zero-Zombie 清理命令）
 功能分支通过测试并合入 `release/X.Y.Z` 后，Git 管理**立刻**执行安全清理（`--delete-branch` 自带安全校验，仅删除已证明合并的本地分支，绝不误删未合代码）：

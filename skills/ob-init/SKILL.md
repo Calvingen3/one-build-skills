@@ -1,6 +1,6 @@
 ---
 name: ob-init
-description: Initialize a ONE BUILD project directory, collaboration rules (`docs/工程规则.md`), entry docs (`README.md`, `AGENTS.md`), fact/spec folders, and independent `src/` Git repo. Use at step 01 of a new project or when retrofitting ONE BUILD structure onto an existing repo.
+description: Initialize a ONE BUILD project directory, collaboration rules (`docs/工程规则.md`), entry docs (`README.md`, `AGENTS.md`), fact/spec folders, and a unified root Git repo (default) or optional split `src/.git` repo. Use at step 01 of a new project or when retrofitting ONE BUILD structure onto an existing repo.
 ---
 
 # 01 项目建设（ob-init）
@@ -11,12 +11,17 @@ description: Initialize a ONE BUILD project directory, collaboration rules (`doc
 
 先查看当前项目根目录，**保留已有内容，复用职责相同的文件**。
 - 若已有 `docs/Spec/`（大写 S），沿用已有目录名，不强行新建大小写冲突目录；新项目统一使用小写 `docs/spec/`。
-- 若根目录已存在 `.git`（中途接手的已有项目），保留原仓库结构并在汇报中明确说明，不强行移动代码；新项目按标准在 `src/` 初始化独立 Git 仓库。
+- **Git 仓库模式（默认根仓统一 `.git` + 可选商业分仓 `src/.git`）**：
+  - **已有项目**：根目录已有 `.git` 或已有 `src/.git` 时，一律保留原仓库布局，不强行搬迁代码。
+  - **新项目默认（根仓统一 `.git`，推荐）**：直接在项目根目录初始化单一 Git 仓库（`docs/`、`DESIGN.md`、`src/` 同仓管理）。Orca 左侧栏天然只有一个顶层项目与 `main`/功能分支卡片，且文档随代码分支原子同步。
+  - **可选「商业分仓模式」（嵌套 `src/.git`）**：仅当用户明确要求把内部/商业 `docs/` 与交付外部的源码仓库物理隔离（例如项目放进知识库且 `src/` 需单独 push 给客户）时，才在 `src/` 内建独立 Git 仓库，根目录不建 `.git`。
 
-按以下目标结构整理项目：
+按以下目标结构整理项目（默认根仓模式）：
 
 ```text
 项目根目录/
+├── .git/
+├── .gitignore
 ├── README.md
 ├── AGENTS.md
 ├── docs/
@@ -24,9 +29,9 @@ description: Initialize a ONE BUILD project directory, collaboration rules (`doc
 │   ├── spec/
 │   └── 工程规则.md
 └── src/
-    ├── .git/
-    └── .gitignore
 ```
+
+*(仅当启用可选「商业分仓模式」时，`.git/` 与 `.gitignore` 位于 `src/` 内，根目录不建 `.git/`。)*
 
 ## 第二步：建立各目录与核心文档
 
@@ -54,11 +59,14 @@ description: Initialize a ONE BUILD project directory, collaboration rules (`doc
 - **改全与核实**：改一处事实、规则或能力时，全仓搜索并同步更新同类位置（代码、文案、文档、测试、配置、移动端/桌面端、深浅色）；交付前按真实用户路径实际操作验证一遍，不凭猜测宣称完成。
 - **纠错固化成硬检查**：用户纠正一次或审查/测试打回一类问题，在修复的同一次提交里优先把同类错误拦住——能机械判断的写成类型检查、Lint 或守卫测试（报错写清改法）；能通过调整接口或目录结构让错误写不出来的优先改结构；两者都做不到才补文字规则（被检查完全守住后删除冗余文字规则）。新代码仓库首个功能提交即配置自动类型检查与测试。
 
-### 4. `src/`：项目源码与独立 Git 仓库
-- `src/` 作为应用源码的独立 Git 仓库，后续存放源码、依赖声明、锁文件、测试以及构建/运行文件（内部结构待技术方案确定后再建）。
-- 在 `src/` 中检查或初始化 Git，主分支使用 `main`（保留已有提交和未提交内容）。
-- 建立 `src/.gitignore`，排除密码、密钥（`.env*` 等）、真实用户数据、依赖缓存、构建产物、系统垃圾（`.DS_Store`）和临时文件。
-- `docs/` 与根目录管理文件单独保存与备份；`src/` 的提交和远端同步只覆盖该仓库内文件。
+### 4. `src/` 与 Git 仓库初始化
+- `src/` 存放应用源码、依赖声明、锁文件、测试以及构建/运行文件（内部结构待技术方案确定后再建）。
+- **默认根仓模式**：
+  - 在项目根目录检查或初始化 Git，主分支使用 `main`（保留已有提交和未提交内容）。
+  - 在根目录建立 `.gitignore`，排除密码、密钥（`.env*` 等）、真实用户数据、依赖缓存、构建产物、系统垃圾（`.DS_Store`）、临时产物（`.scratch/`）以及如有需要隔离的内部草稿目录（如 `docs/internal/`）。
+- **可选商业分仓模式（仅在用户明确要求或已有 `src/.git` 时启用）**：
+  - 在 `src/` 中初始化独立 Git 仓库（主分支 `main`）并建立 `src/.gitignore`；根目录 `docs/` 与管理文件单独保存与备份，不纳入 `src/` 的远端同步。
+  - 提前告知用户 Orca 侧栏边界：在 Orca 中将 `src/` 注册为 Git 仓库以挂载功能分支卡片时，侧栏会同时显示一个顶层 `src` 项目，且不可用 `orca repo hide` 隐藏（隐藏顶层 repo 会连带隐藏挂在父文件夹下的子功能分支卡片）。
 - 远端仓库地址仅使用用户提供的真实地址，按用户授权配置与同步；尚未提供时只完成本地准备，列明需补充信息，**不自行创建远端仓库或声称已完成同步**。
 
 ### 5. `README.md` 与 `AGENTS.md`：阅读入口

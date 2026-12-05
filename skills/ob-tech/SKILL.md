@@ -7,7 +7,7 @@ description: Design technical stack, overall architecture, and optional database
 
 基于已确认的用户故事、优先级、产品功能和页面结构，与用户一起确定技术选型、整体架构以及必要时的数据库数据结构，经用户确认后写入产品事实文档。本轮产物是设计文档，不在此阶段直接实现功能。
 
-> 以下路径均相对于项目根目录，`docs/` 与源码仓库 `src/` 同级。
+> 以下路径均相对于项目根目录，`docs/` 与源码目录 `src/` 同级。
 
 ## 第一步：读取产品事实与实际项目情况
 

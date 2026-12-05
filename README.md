@@ -18,7 +18,7 @@
 ### 前期五步与视觉规范
 | Skill | 阶段 | 核心产物 |
 | :--- | :--- | :--- |
-| **`ob-init`** | 01 项目建设 | `README.md`、`AGENTS.md`、`docs/facts/`、`docs/spec/`、`docs/工程规则.md`、`src/` 独立 Git 仓库 |
+| **`ob-init`** | 01 项目建设 | `README.md`、`AGENTS.md`、`docs/facts/`、`docs/spec/`、`docs/工程规则.md`、根目录单一 Git 仓库（默认）或可选 `src/` 商业分仓 |
 | **`ob-stories`** | 02 用户故事与优先级 | `docs/facts/user-stories.md`（稳定编号 `US-xxx` + P0–P2 分级） |
 | **`ob-product`** | 03 产品功能与页面结构 | `docs/facts/product-functions.md`、`docs/facts/page-structure.md` |
 | **`ob-tech`** | 04 技术方案与数据结构 | `docs/facts/technical-solution.md`、`docs/facts/database-schema.md`（大方案支持 Claude + Gemini 双轨盲评） |

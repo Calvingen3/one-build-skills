@@ -18,7 +18,10 @@
 - 版本记录：项目根目录的 docs/版本记录.md（不存在就新建）。
 - 工程规则：docs/工程规则.md。
 - 研发角色提示词模板：若你在 Orca 中动态拉起功能研发，读取 `~/.agents/skills/ob-team/references/roles/dev.md` 的提示词正文，并附上本次 SPEC 路径与分支信息作为 `--prompt`。
-- **Git 仓库定位**：按项目实际布局自动识别——若存在 src/.git（ONE BUILD 标准独立源码仓），所有分支、提交与标签操作针对 src/ 仓库（在 Orca 中用 `orca repo list --json` 找到对应 repoId，建 worktree 时配合 `--repo id:<repoId>` 与 `--parent-worktree folder:<folderId>` 让其显示在左侧栏）；若项目根目录直接存在 .git，则直接操作当前工作区；若尚未初始化，默认在 src/ 初始化（或按我指示）并完成基础 .gitignore 与首次提交。
+- **Git 仓库定位**：按项目实际布局自动识别——
+  - 若项目根目录存在 `.git`（ONE BUILD 默认根仓模式）：直接操作当前工作区，Orca 侧栏天然单一项目、`--parent-worktree active` 开箱即用；
+  - 若存在 `src/.git`（可选商业分仓模式）：所有分支、提交与标签针对 `src/` 仓库；在 Orca 中需先确保 `src/` 已 `orca repo add` 注册，建 worktree 时显式传 `--repo id:<repoId>` 与父项目地址 `--parent-worktree id:<项目根目录worktreeId>`（或 `folder:<folderId>`）。**注意：切勿对 `src` 仓库执行 `orca repo hide`**，实测隐藏底层 repo 会连带隐藏挂在父项目文件夹下的子功能分支卡片；
+  - 若尚未初始化 Git：默认在**项目根目录**初始化（仅当用户明确要求商业分仓隔离 `docs/` 时才在 `src/` 初始化），并完成基础 `.gitignore` 与首次提交。
 
 【版本号规则】
 - 三位数字 X.Y.Z，从 0.1.0 开始。
@@ -40,7 +43,7 @@
    - 先查 WIP 数量（≤ 3）；确保对应 release/X.Y.Z 存在；
    - **在 Orca 环境（默认动态研发模式）**：直接执行
      `orca worktree create --environment local --name "<版本号>-<功能短名>" --base-branch "release/X.Y.Z" --branch "feature/X.Y.Z-<功能短名>" --parent-worktree active --agent claude --prompt "<研发提示词正文 + 本次SPEC路径、分支名与版本信息>" --json`
-     （若为嵌套 src/.git 文件夹工作区，加 `--repo id:<repoId> --parent-worktree folder:<folderId>`）；
+     （若为可选商业分仓 `src/.git` 模式，加 `--repo id:<repoId> --parent-worktree id:<项目根目录worktreeId>`，且切勿对 `src` 执行 `orca repo hide`）；
    - 将返回的 `worktree.id`、`worktree.path`、分支名与新拉起的研发 Session Handle 写入 AGENTS.md「在飞功能分支」表，并通知产品 Agent 已开工。
    - **在非 Orca 环境或静态研发模式**：用 `git worktree add` 建好独立工作树并把分支名与工作树路径发给研发 Agent。
 4. **收到测试 Agent 的 `merge_ready`（某功能测试通过）后**：

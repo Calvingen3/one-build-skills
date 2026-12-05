@@ -19,7 +19,7 @@ description: Run the complete ONE BUILD software development workflow end-to-end
 开始前先快速检查当前目录：若项目已部分完成，不要重复造轮子，参考 `/ob-ask` 的状态判定从第一个未完成阶段接续；若为全新项目，按以下顺序逐段执行：
 
 ### 阶段 1：项目建设（执行 `/ob-init`）
-- 建立目录骨架（`README.md`、`AGENTS.md`、`docs/facts/`、`docs/spec/`、`docs/工程规则.md`、`src/` 独立 Git 仓库）。
+- 建立目录骨架（`README.md`、`AGENTS.md`、`docs/facts/`、`docs/spec/`、`docs/工程规则.md`、`src/` 与根目录单一 Git 仓库，或按需启用 `src/` 商业分仓模式）。
 - **门禁**：展示目录结构、工程规则、本地 Git 与远端真实状态，暂停等用户确认进入产品讨论。
 
 ### 阶段 2：用户故事与优先级（执行 `/ob-stories`）

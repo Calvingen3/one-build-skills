@@ -7,7 +7,7 @@ description: Collaboratively define user stories (`US-xxx`) and P0–P2 prioriti
 
 与用户一起梳理产品的用户故事并讨论每条故事的 P0–P2 优先级，经用户明确确认后写入产品事实文档。
 
-> 以下路径均相对于项目根目录，`docs/` 与源码仓库 `src/` 同级。
+> 以下路径均相对于项目根目录，`docs/` 与源码目录 `src/` 同级。
 
 ## 第一步：确认产品目标和用户角色
 

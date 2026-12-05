@@ -29,7 +29,7 @@ description: Assemble and run the ONE BUILD 4-role multi-model product & enginee
 
 1. **产品事实与里程碑**：`docs/facts/` 与 `docs/spec/milestones.md`（若项目沿用 `docs/Spec/` 则尊重已有目录）。
 2. **视觉风格文档**：有界面项目需已具备 `DESIGN.md`（可由 `/ob-ui` 生成）。
-3. **项目目录与 Git 仓库**：确认源码仓位置（标准 `src/.git` 或根目录 `.git`）；尚未初始化 Git 没关系，Git 管理 Session 会负责初始化。
+3. **项目目录与 Git 仓库**：确认 Git 仓库位置（默认根目录 `.git`，或可选商业分仓模式 `src/.git`）；尚未初始化 Git 没关系，Git 管理 Session 会负责初始化（默认在根目录初始化）。
 4. **产品 Agent 推荐配套 Skill**：
    - `open-artifact`（`design` 类型，原 `baoyu-design`）：画原型图（来源：`github.com/JimLiu/open-artifact`）
    - `to-spec`：沉淀标准 SPEC（来源：`github.com/mattpocock/skills`）
